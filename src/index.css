@@ -1,0 +1,210 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 3.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+
+    --primary: 0 85% 43%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 85% 43%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 9%;
+    --sidebar-primary: 0 85% 43%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 0 0% 96.1%;
+    --sidebar-accent-foreground: 0 0% 9%;
+    --sidebar-border: 0 0% 89.8%;
+    --sidebar-ring: 0 85% 43%;
+
+    /* New accent color variables for Deadpool 3.0 */
+    --accent-color-primary: #E30022;
+    --accent-color-secondary: #9A0000;
+    --accent-color-light: #FF3347;
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 85% 43%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 85% 43%;
+
+    --sidebar-background: 0 0% 9%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 0 85% 43%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 0 0% 14.9%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 14.9%;
+    --sidebar-ring: 0 85% 43%;
+  }
+
+  /* Hide default cursor on interactive elements when custom cursor is active */
+  button, a, [role="button"], .cursor-pointer {
+    cursor: none;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: hidden;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Enhanced Deadpool-specific styles with animations */
+@layer components {
+  .deadpool-btn {
+    @apply bg-deadpool hover:bg-deadpool-dark text-white transition-all duration-300 transform hover:scale-105 active:scale-95 focus:ring-2 focus:ring-deadpool-light focus:ring-opacity-50;
+  }
+  
+  .deadpool-border {
+    @apply border-2 border-deadpool;
+  }
+  
+  .deadpool-card {
+    @apply bg-deadpool-black border-2 border-deadpool rounded-lg shadow-lg hover:shadow-deadpool/20 transition-all duration-300 transform hover:scale-105;
+  }
+  
+  .lab-container {
+    @apply bg-gradient-to-br from-deadpool-black to-deadpool-gray border-t-4 border-l-4 border-deadpool rounded-lg p-4 shadow-lg transition-all duration-300 hover:shadow-xl transform hover:scale-105;
+  }
+
+  /* Enhanced Deadpool 3.0 styles with better animations */
+  .accent-border {
+    border-color: var(--accent-color-primary);
+  }
+  
+  .accent-bg {
+    background-color: var(--accent-color-primary);
+  }
+  
+  .accent-text {
+    color: var(--accent-color-primary);
+  }
+  
+  .accent-btn {
+    @apply text-white transition-all duration-300 transform hover:scale-105 active:scale-95 focus:ring-2 focus:ring-opacity-50;
+    background-color: var(--accent-color-primary);
+  }
+  
+  .accent-btn:hover {
+    background-color: var(--accent-color-secondary);
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 10px 25px rgba(227, 0, 34, 0.3);
+  }
+  
+  .accent-btn:active {
+    transform: scale(0.98);
+  }
+  
+  .accent-btn:focus {
+    ring-color: var(--accent-color-light);
+  }
+
+  /* Enhanced hover effects */
+  .hover-lift {
+    @apply transition-all duration-300 hover:transform hover:scale-105 hover:-translate-y-2;
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300;
+  }
+
+  .hover-glow:hover {
+    box-shadow: 0 0 20px var(--accent-color-primary);
+  }
+
+  /* Loading animations */
+  .loading-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Enhanced page transitions */
+  .page-transition {
+    @apply transition-all duration-500 ease-in-out;
+  }
+
+  /* Mobile optimizations */
+  @media (max-width: 768px) {
+    .mobile-optimized {
+      @apply text-sm px-3 py-2;
+    }
+    
+    .mobile-card {
+      @apply p-3 m-2;
+    }
+  }
+
+  /* Smooth animations for interactive elements */
+  .interactive-element {
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  .interactive-element:hover {
+    @apply transform scale-105;
+  }
+
+  .interactive-element:active {
+    @apply transform scale-95;
+  }
+}
